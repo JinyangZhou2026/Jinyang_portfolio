@@ -915,6 +915,7 @@ videoBrowsers.forEach((browser) => {
 
     if (player) {
       if (videoSrc) {
+        player.poster = selector.getAttribute("data-video-poster") || "";
         if (!player.src.endsWith(videoSrc)) {
           player.src = videoSrc;
           player.load();
@@ -926,6 +927,7 @@ videoBrowsers.forEach((browser) => {
       } else {
         player.pause();
         player.removeAttribute("src");
+        player.removeAttribute("poster");
         player.load();
         player.hidden = true;
         player.controls = false;
